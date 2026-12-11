@@ -193,3 +193,46 @@
     footer .cta .btn { flex: 1 1 auto; justify-content: center; gap: 5px; padding: 10px 8px; font-size: clamp(11.5px, 3.4vw, 14px); white-space: nowrap; }
     footer .cta .btn svg { flex: none; width: 15px; height: 15px; }
   }
+
+  /* ===== 비주얼 업그레이드 (preview 시안) ===== */
+  :root { --accent: #e86f3a; --accent-ink: #c2521d; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #f08a5b; --accent-ink: #f3a27c; } }
+
+  .ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--green-soft); color: var(--green); }
+  .ico svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 프로필 사진: 명함 카드 느낌 */
+  .hero-top img { border-radius: 16px; border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--accent), 0 12px 26px rgba(0, 0, 0, .2); }
+
+  /* 핵심 지표 카드 */
+  .stat { padding: 16px 16px 15px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, .04); }
+  .stat .ico { margin-bottom: 12px; }
+  .stat b { font-size: clamp(23px, 6.6vw, 30px); line-height: 1.2; letter-spacing: -.02em; }
+  .stat b em { font-style: normal; color: var(--accent); }
+  .stat span { margin-top: 6px; }
+
+  /* 직접 만든 게임: 큰 썸네일 카드 */
+  .game-cards { display: grid; gap: 14px; }
+  @media (min-width: 600px) { .game-cards { grid-template-columns: 1fr 1fr; } }
+  .game-card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 4px 16px rgba(0, 0, 0, .06); transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .game-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .game-card .body { padding: 16px 18px 18px; }
+  .game-card h3 { font-size: 19px; margin: 0 0 4px; }
+  .game-card p { font-size: 14.5px; color: var(--sub); line-height: 1.55; }
+  .game-card p b { color: var(--accent-ink); font-weight: 800; }
+  .game-card .play { display: inline-flex; align-items: center; margin-top: 14px; min-height: 42px; padding: 9px 18px; border-radius: 999px; background: var(--green); color: var(--bg); font-size: 14.5px; font-weight: 700; transition: background .15s; }
+  @media (hover: hover) {
+    .game-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(0, 0, 0, .1); }
+    .game-card:hover .play { background: var(--accent); color: #fff; }
+    .more-link:hover { box-shadow: 0 0 0 2px var(--accent); }
+  }
+
+  /* 교육 카드: 날짜·배지 또렷하게, 사진 없는 카드 무게감 맞추기 */
+  .highlight { box-shadow: 0 4px 16px rgba(0, 0, 0, .05); }
+  .highlight .date { color: var(--accent-ink); font-weight: 700; }
+  .highlight .nums { gap: 7px; }
+  .highlight .nums span { padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--green) 28%, transparent); }
+  .highlight.no-photo { border-top: 4px solid var(--green); }
+  .highlight.no-photo .head { display: flex; gap: 14px; align-items: flex-start; }
+  .highlight.no-photo .head .ico { width: 46px; height: 46px; border-radius: 14px; margin-top: 2px; }
+  .highlight.no-photo .head .ico svg { width: 25px; height: 25px; }
